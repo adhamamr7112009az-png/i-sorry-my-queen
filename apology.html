@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adham ❤️ Sama</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="hearts"></div>
+<main class="memory-page apology-page">
+  <section class="message-card anniversary apology-card">
+    <h1>💗 Just one question 💗</h1>
+    <div id="questionBox">
+      <h2 class="love-question">𝓓𝓸 𝔂𝓸𝓾 𝓵𝓸𝓿𝓮 𝓶𝓮? ♡</h2>
+      <div class="answer-buttons">
+        <button class="yes-answer" type="button" onclick="showApology()">YES</button>
+        <button class="no-answer" id="noAnswer" type="button">NO</button>
+      </div>
+    </div>
+    <div id="apologyMessage" class="hidden" dir="rtl">
+      <h2>حقك عليا ياعيوني ❤️</h2>
+      <p>حقك عليا ياعيوني، وحقك عليا إني زعقتلك، وحقك عليا إني سبتك الوقت ده كله زعلانة، بس كنت بجهزلك أحلى هدية صلح للملكة بتاعتي. وكانت المفروض هدية عيد ميلادك، بس يلا هعملك واحدة أحسن منها في عيد ميلادك عشان خاطر بطتي وكل ما ليا وعيوني ❤️</p>
+      <p class="signature">بحبك يا سما، يا كل دنيتي ❤️</p>
+    </div>
+  </section>
+</main>
+<audio id="loveSong" controls autoplay loop>
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+<script>
+const song = document.getElementById("loveSong");
+let savedTime = 0;
+try { savedTime = Number(localStorage.getItem("loveSongTime") || 0); } catch (e) {}
+song.addEventListener("loadedmetadata", () => {
+  if (Number.isFinite(savedTime) && savedTime > 0 && savedTime < song.duration) song.currentTime = savedTime;
+  const playAttempt = song.play();
+  if (playAttempt && playAttempt.catch) playAttempt.catch(() => {});
+}, { once: true });
+song.addEventListener("timeupdate", () => {
+  try { localStorage.setItem("loveSongTime", String(song.currentTime || 0)); } catch (e) {}
+});
+const noAnswer = document.getElementById("noAnswer");
+function moveNoButton() {
+  const maxX = Math.max(0, window.innerWidth - noAnswer.offsetWidth - 24);
+  const maxY = Math.max(0, window.innerHeight - noAnswer.offsetHeight - 24);
+  noAnswer.style.position = "fixed";
+  noAnswer.style.left = (12 + Math.random() * maxX) + "px";
+  noAnswer.style.top = (12 + Math.random() * maxY) + "px";
+  noAnswer.style.zIndex = "20";
+}
+noAnswer.addEventListener("pointerenter", moveNoButton);
+noAnswer.addEventListener("touchstart", (event) => { event.preventDefault(); moveNoButton(); }, { passive: false });
+noAnswer.addEventListener("click", moveNoButton);
+
+function showApology() {
+  document.getElementById("questionBox").style.display = "none";
+  document.getElementById("apologyMessage").classList.remove("hidden");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+</script>
+</body>
+</html>
