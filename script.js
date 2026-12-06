@@ -1,4 +1,4 @@
-const pass = "Bahbek";
+const pass = " sorry";
 
 function unlock(){
 
